@@ -1,37 +1,108 @@
-/*
- * App Global CSS
- * ----------------------------------------------------------------------------
- * Put style rules here that you want to apply globally. These styles are for
- * the entire app and not just one component. Additionally, this file can be
- * used as an entry point to import other CSS/Sass files to be included in the
- * output CSS.
- * For more information on global stylesheets, visit the documentation:
- * https://ionicframework.com/docs/layout/global-stylesheets
- */
+:root {
+  --olympus-bg: #11100e;
+  --olympus-surface: #1b1814;
+  --olympus-surface-2: #24201a;
+  --olympus-gold: #d4af37;
+  --olympus-gold-soft: rgba(212, 175, 55, 0.35);
+  --olympus-text: #f3ead8;
+  --olympus-muted: #cbbd9c;
 
-/* Core CSS required for Ionic components to work properly */
-@import "@ionic/angular/css/core.css";
+  --ion-background-color: var(--olympus-bg);
+  --ion-text-color: var(--olympus-text);
+  --ion-toolbar-background: #16130f;
+  --ion-toolbar-color: var(--olympus-gold);
+  --ion-item-background: var(--olympus-surface-2);
+  --ion-card-background: var(--olympus-surface);
+}
 
-/* Basic CSS for apps built with Ionic */
-@import "@ionic/angular/css/normalize.css";
-@import "@ionic/angular/css/structure.css";
-@import "@ionic/angular/css/typography.css";
-@import "@ionic/angular/css/display.css";
+ion-content {
+  --background:
+    radial-gradient(circle at top, rgba(212, 175, 55, 0.12), transparent 55%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(212, 175, 55, 0.03) 0px,
+      rgba(212, 175, 55, 0.03) 1px,
+      transparent 1px,
+      transparent 28px
+    ),
+    var(--olympus-bg);
+}
 
-/* Optional CSS utils that can be commented out */
-@import "@ionic/angular/css/padding.css";
-@import "@ionic/angular/css/float-elements.css";
-@import "@ionic/angular/css/text-alignment.css";
-@import "@ionic/angular/css/text-transformation.css";
-@import "@ionic/angular/css/flex-utils.css";
+ion-toolbar {
+  --border-color: var(--olympus-gold-soft);
+  border-bottom: 2px solid var(--olympus-gold-soft);
+}
 
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
+ion-title {
+  font-family: "Cinzel", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
 
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import '@ionic/angular/css/palettes/dark.system.css';
+ion-card {
+  border: 1px solid var(--olympus-gold-soft);
+  border-radius: 14px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(212, 175, 55, 0.12);
+}
+
+ion-card-title {
+  font-family: "Cinzel", "Palatino Linotype", Georgia, serif;
+  color: var(--olympus-gold);
+  letter-spacing: 0.05em;
+}
+
+ion-card-subtitle {
+  color: var(--olympus-muted);
+}
+
+ion-item {
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  border-radius: 10px;
+  margin-bottom: 12px;
+  --inner-border-width: 0;
+}
+
+ion-button {
+  --background: linear-gradient(135deg, #b88b24 0%, #e2c05b 50%, #9f7418 100%);
+  --background-hover: linear-gradient(135deg, #c99b2e 0%, #edd073 50%, #b1831f 100%);
+  --color: #141009;
+  --border-radius: 10px;
+  font-family: "Cinzel", Georgia, serif;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin-top: 14px;
+  box-shadow: 0 6px 18px rgba(212, 175, 55, 0.22);
+}
+ion-alert.sc-ion-alert-md, ion-alert.sc-ion-alert-ios { --background: #1b1111; --backdrop-opacity: 0.72; }
+.alert-wrapper { border: 2px solid #d4af37 !important; border-radius: 14px !important; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.75) !important; }
+.alert-radio-label { color: #f7ebd2 !important; font-family: "Cinzel", Georgia, serif !important; }
+.alert-radio-button[aria-checked="true"] .alert-radio-label { color: #f0cf65 !important; font-weight: 700 !important; }
+.alert-button { color: #f0cf65 !important; font-weight: 700 !important; }
+ion-card ion-item { --background: #241516; border-color: rgba(212, 175, 55, 0.35); }
+/* Scroll y margen inferior real en movil (vertical y horizontal) */
+ion-content.ion-padding {
+  --padding-bottom: calc(140px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(140px + env(safe-area-inset-bottom, 0px));
+}
+ion-content::after {
+  content: "";
+  display: block;
+  height: calc(120px + env(safe-area-inset-bottom, 0px));
+}
+ion-card ion-text p {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #d4af37;
+  background: rgba(143, 29, 34, 0.35);
+  color: #fff3d6;
+  font-weight: 700;
+  text-align: center;
+}
+@media (orientation: landscape) {
+  ion-content.ion-padding {
+    --padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px));
+  }
+}
